@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GL-Store</title>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(-45deg, #000000, #e50914, #1a1a1a, #111);
+      background-size: 400% 400%;
+      animation: moverFundo 15s ease infinite;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    @keyframes moverFundo {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Particles Background */
+    #particles-js {
+      position: fixed;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      top: 0;
+      left: 0;
+    }
+
+    header, section, .modal-overlay {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    nav a {
+      margin: 0 12px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #e50914;
+    }
+
+    section#galeria {
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .item-thumb {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-align: center;
+      background-color: rgba(255, 255, 255, 0.03);
+    }
+
+    .item-thumb:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px 10px rgba(255, 255, 255, 0.4);
+    }
+
+    .item-thumb img {
+      width: 100%;
+      display: block;
+      border-radius: 8px 8px 0 0;
+    }
+
+    .item-thumb .preco {
+      margin-top: 8px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #ffffff;
+      padding: 10px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.7);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background: #111;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 90vw;
+      max-height: 90vh;
+      overflow: auto;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: transparent;
+      border: none;
+      font-size: 1.5rem;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .contact-section {
+      padding: 40px 20px;
+      background: rgba(0, 0, 0, 0.6);
+      margin-top: 40px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Partículas -->
+  <div id="particles-js"></div>
+
+  <!-- Cabeçalho -->
+  <header>
+    <h1>🎨 Thumbs & Animações</h1>
+    <nav>
+      <a href="#galeria">Galeria</a>
+      <a href="#contato">Contato</a>
+      <a href="https://discord.gg/8Dve2yhW" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.tiktok.com/@gl.p3dru" target="_blank" rel="noopener noreferrer">TikTok</a>
+    </nav>
+  </header>
+
+  <!-- Galeria -->
+  <section id="galeria">
+    <h2>🖼️ Galeria de Thumbs</h2>
+    <div class="gallery">
+      <div class="item-thumb" onclick="openModal('Banner1.png')">
+        <img src="thumb3.png" alt="Terror thumb" />
+        <div class="preco">R$ 25,00</div>
+      </div>
+      <div class="item-thumb" onclick="openModal('thumb2.png')">
+        <img src="thumb2.png" alt="Thumb 2" />
+        <div class="preco">R$ 40,00</div>
+      </div>
+      <div class="item-thumb" onclick="openModal('thumb3.png')">
+        <img src="Thumb 3.png" alt="Thumb 3" />
+        <div class="preco">R$ 50,00</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de Imagem -->
+  <div id="modal" class="modal-overlay">
+    <div class="modal-content">
+      <img id="modal-img" src="" alt="Imagem ampliada" />
+      <button class="modal-close" onclick="closeModal()">✖</button>
+    </div>
+  </div>
+
+  <!-- Contato -->
+  <section id="contato" class="contact-section">
+    <h2>📩 Entre em Contato</h2>
+    <p>Acima está o Discord que é o contato da equipe</p>
+  </section>
+
+  <!-- JS: Modal -->
+  <script>
+    function openModal(imgSrc) {
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modal-img');
+      modalImg.src = imgSrc;
+      modal.classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+    }
+  </script>
+
+  <!-- JS: Configuração das Partículas -->
+  <script>
+    particlesJS("particles-js", {
+      particles: {
+        number: { value: 60 },
+        color: { value: "#ffffff" },
+        shape: { type: "circle" },
+        opacity: { value: 0.15 },
+        size: { value: 3 },
+        line_linked: {
+          enable: true,
+          distance: 120,
+          color: "#ffffff",
+          opacity: 0.1,
+          width: 1
+        },
+        move: {
+          enable: true,
+          speed: 1.2
+        }
+      },
+      interactivity: {
+        detect_on: "canvas",
+        events: {
+          onhover: { enable: true, mode: "repulse" },
+          onclick: { enable: true, mode: "push" }
+        },
+        modes: {
+          repulse: { distance: 100 },
+          push: { particles_nb: 4 }
+        }
+      },
+      retina_detect: true
+    });
+  </script>
+
+</body>
+</html>
